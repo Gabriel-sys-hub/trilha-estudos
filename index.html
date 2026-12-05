@@ -87,6 +87,24 @@ footer{padding:0 2px}
 .resource-list a:hover{text-decoration-thickness:2px}
 .resource-list small{display:block;color:var(--mute);font-size:12px}
 .academy-note{border-left:3px solid var(--accent);padding:8px 12px;margin:14px 0 0;color:var(--mute);font-size:13px}
+.academy-note button{display:block;margin-top:8px}
+.nav-academy{display:block;width:100%;margin:2px 0 14px;padding:11px 12px;text-align:left;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;color:var(--ink);font:inherit;cursor:pointer}
+.nav-academy strong,.nav-academy small{display:block}
+.nav-academy strong{font-size:14px}
+.nav-academy small{margin-top:3px;color:var(--mute);font-size:12px}
+.nav-academy:hover,.nav-academy.on{background:var(--accent);color:var(--onacc)}
+.nav-academy:hover small,.nav-academy.on small{color:var(--onacc)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:12px}
+.course-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.course-card h3{margin:0;font-size:17px}
+.course-card p{margin:0;color:var(--mute);font-size:14px}
+.course-card .b{margin-top:auto}
+.course-card a.b{display:inline-block;background:var(--accent);color:var(--onacc);text-decoration:none;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600}
+.course-badge{display:inline-block;padding:4px 9px;border-radius:99px;background:var(--bg);color:var(--accent);font-size:12px;font-weight:700}
+.academy-intro{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.academy-intro p{margin:5px 0;color:var(--mute)}
+.academy-intro a{color:var(--accent);font-weight:650}
+.course-track h2{margin-bottom:10px;font-size:21px}
 .exam-card{background:color-mix(in srgb,var(--paper) 78%,var(--accent) 4%)}
 .exam-intro{margin-bottom:14px!important}
 .exam-question{margin:18px 0;padding:0;border:0}
@@ -122,6 +140,7 @@ footer{padding:0 2px}
 <div id="bar" aria-hidden="true"></div>
 </header>
 <nav aria-label="Tópicos">
+<button class="nav-academy" id="academyNav" type="button" aria-current="false"><strong>Formação Anthropic</strong><small>Cursos oficiais e badges</small></button>
 <div id="list"></div>
 <form class="add" id="nf">
 <input id="nn" placeholder="Novo tópico" aria-label="Nome do novo tópico" maxlength="160" required>
@@ -153,7 +172,7 @@ const T0=[[0,"Como LLMs funcionam: tokens, contexto e parâmetros"],[0,"Embeddin
 [8,"Google Cloud: IAM e projetos"],[8,"Google Cloud: Cloud Run"],[8,"Google Cloud: IA gerenciada (Vertex AI)"]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let st={custom:[],data:{},sel:"t0"},db=null,urls=[],tt,activeExam=null,examResult=null;
+let st={custom:[],data:{},sel:"t0"},db=null,urls=[],tt,activeExam=null,examResult=null,activeView="topic";
 try{const x=localStorage.getItem(K);if(x)st=normalizeState(JSON.parse(x))}catch(e){toast("Os dados locais não puderam ser lidos. Confira seu backup antes de continuar.")}
 const THEME_KEY=K+"-theme";
 try{const savedTheme=localStorage.getItem(THEME_KEY);if(savedTheme==="light"||savedTheme==="dark")document.documentElement.dataset.theme=savedTheme}catch(e){toast("A preferência de tema não pôde ser carregada.")}
@@ -199,13 +218,22 @@ function normalizeState(input){
  if(/^t\d+$/.test(sel)&&+sel.slice(1)>=T0.length)throw new Error("Tópico selecionado inexistente");
  return {custom:cleanCustom,data,sel};
 }
-const courseByPhase={0:[1,0],1:[2],2:[3,2],3:[4,2],4:[2],5:[2],6:[2],7:[2],8:[2]};
 function linkMarkup(item){const url=safeHttpUrl(item.url);return url?`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></li>`:""}
 function renderResources(t){
  const id=t.id[0]=="t"?+t.id.slice(1):-1,links=[...(STUDY_DATA.phaseLinks[t.p]||[])];
  if(STUDY_DATA.topicLinks[id])links.unshift(...STUDY_DATA.topicLinks[id]);
- const courses=(courseByPhase[t.p]||[]).map(i=>STUDY_DATA.courses[i]).filter(Boolean);
- return `<section class="resource-card"><h3>Estude este tópico</h3><p>Comece pelo material da fase e escolha uma leitura complementar.</p><ul class="resource-list">${links.map(linkMarkup).join("")}${courses.map(linkMarkup).join("")}${linkMarkup(STUDY_DATA.academy)}</ul><p class="academy-note">Formação Anthropic: cursos gratuitos com avaliações e, em cursos específicos, badge de conclusão. Consulte os critérios atuais no curso; badge de curso não equivale necessariamente a uma certificação profissional.</p></section>`;
+ return `<section class="resource-card"><h3>Estude este tópico</h3><p>Comece pelo material da fase e escolha uma leitura complementar.</p><ul class="resource-list">${links.map(linkMarkup).join("")}</ul><p class="academy-note">Os cursos oficiais da Anthropic ficam reunidos em uma área própria, separados destas leituras.<button class="b" id="academyShortcut" type="button">Ver cursos e badges</button></p></section>`;
+}
+function renderAcademy(){
+ activeView="academy";
+ const tracks=[...new Set(STUDY_DATA.courses.map(course=>course.track))],catalogUrl=safeHttpUrl(STUDY_DATA.academy.url);
+ $("#det").innerHTML=`<p class="ph">FORMAÇÃO OFICIAL</p><h1>Cursos e badges Anthropic</h1>
+ <div class="academy-intro"><p>Trilhas e cursos oficiais organizados por assunto. Cada curso informa seus próprios requisitos para conclusão e badge.</p><p>Badge de conclusão não deve ser confundido com certificação profissional ou acreditação. Confira os critérios e a disponibilidade atualizados na página oficial.</p>${catalogUrl?`<a href="${esc(catalogUrl)}" target="_blank" rel="noopener noreferrer">Abrir catálogo Anthropic Academy</a>`:""}</div>
+ ${tracks.map(track=>`<section class="course-track"><h2>${esc(track)}</h2><div class="course-grid">${STUDY_DATA.courses.filter(course=>course.track===track).map(course=>{
+  const courseUrl=safeHttpUrl(course.url);
+  return `<article class="course-card"><span class="course-badge">Badge de conclusão</span><h3>${esc(course.title)}</h3><p>${esc(course.focus)}</p><p class="subtle">${esc(course.badge)}</p>${courseUrl?`<a class="b" href="${esc(courseUrl)}" target="_blank" rel="noopener noreferrer">Acessar curso</a>`:""}</article>`;
+ }).join("")}</div></section>`).join("")}`;
+ side();
 }
 function renderWeeklyPlan(t){
  const ts=topics(),unfinished=ts.filter(x=>x.p===t.p&&D(x.id).s!==2),focus=unfinished.slice(0,3);
@@ -265,9 +293,11 @@ function side(){
  const done=ts.filter(t=>D(t.id).s==2).length,passed=ts.filter(t=>D(t.id).exam.passed).length;
  $("#pct").textContent=done+" de "+ts.length+" tópicos concluídos · "+passed+" simulados validados";
  $("#list").innerHTML=PH.map((p,i)=>`<h2>${esc(p)}</h2>`+ts.filter(t=>t.p==i).map(t=>`<button class="tp s${D(t.id).s}${t.id==st.sel?" on":""}" data-id="${esc(t.id)}" aria-label="${esc(t.n)}. ${D(t.id).exam.passed?"Simulado validado":""}">${esc(t.n)}</button>`).join("")).join("");
+ const academyNav=$("#academyNav");academyNav.classList.toggle("on",activeView==="academy");academyNav.setAttribute("aria-current",activeView==="academy"?"page":"false");
 }
 /* detalhe do tópico */
 function detail(){
+ activeView="topic";
  const ts=topics(),t=ts.find(x=>x.id==st.sel)||ts[0];st.sel=t.id;const d=D(t.id);
  $("#det").innerHTML=`<p class="ph">${esc(PH[t.p])}</p><h1>${esc(t.n)}</h1>
  <div class="seg" role="group" aria-label="Status do tópico">${["A estudar","Estudando","Concluído"].map((n,i)=>`<button data-s="${i}" class="${d.s==i?"on":""}" aria-pressed="${d.s==i}">${n}</button>`).join("")}</div>
@@ -308,9 +338,11 @@ async function addFiles(fs){
 }
 /* eventos */
 $("#list").onclick=e=>{const b=e.target.closest(".tp");if(!b)return;st.sel=b.dataset.id;activeExam=null;examResult=null;save();detail();if(innerWidth<760)$("#det").scrollIntoView({behavior:"smooth"})};
+$("#academyNav").onclick=()=>{renderAcademy();if(innerWidth<760)$("#det").scrollIntoView({behavior:"smooth"})};
 $("#det").onclick=async e=>{
  const g=e.target,d=D(st.sel);
- if(g.id=="examStart"){const t=topics().find(x=>x.id===st.sel);activeExam={topicId:st.sel,questions:quizItems(t)};examResult=null;detail()}
+ if(g.id=="academyShortcut")renderAcademy();
+ else if(g.id=="examStart"){const t=topics().find(x=>x.id===st.sel);activeExam={topicId:st.sel,questions:quizItems(t)};examResult=null;detail()}
  else if(g.dataset.s!==undefined){d.s=+g.dataset.s;save();detail()}
  else if(g.id=="qa")addQ();
  else if(g.id=="la")addL();

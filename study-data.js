@@ -2,28 +2,59 @@ window.STUDY_DATA = {
   courses: [
     {
       title: "AI Fluency: Framework and foundations",
+      track: "Fundamentos de IA",
       url: "https://academy.claude.com/courses/ai-fluency-framework-foundations",
-      note: "Curso gratuito; a página informa avaliação final e badge de conclusão."
+      focus: "Colaboração eficaz e responsável com IA usando o framework 4D.",
+      badge: "A página informa avaliação final para obter badge de conclusão."
     },
     {
       title: "AI capabilities and limitations",
+      track: "Fundamentos de IA",
       url: "https://academy.claude.com/courses/ai-capabilities-and-limitations",
-      note: "Curso gratuito sobre capacidades, limites e contexto dos LLMs."
+      focus: "Capacidades e limitações de LLMs, contexto, conhecimento e previsibilidade.",
+      badge: "Curso com quiz e badge de conclusão."
     },
     {
       title: "Building with the Claude API",
+      track: "Claude Platform",
       url: "https://academy.claude.com/courses/building-with-the-claude-api",
-      note: "Curso técnico com avaliações e badge de conclusão."
+      focus: "API, prompting, tool use, RAG, agentes e padrões de produção.",
+      badge: "Curso com avaliações e badge de conclusão."
     },
     {
       title: "Introduction to Model Context Protocol",
+      track: "Claude Platform",
       url: "https://academy.claude.com/courses/introduction-to-model-context-protocol",
-      note: "Curso de MCP com avaliação e badge de conclusão."
+      focus: "Construção de servidores e clientes MCP, ferramentas, recursos e prompts.",
+      badge: "Curso com avaliação e badge de conclusão."
     },
     {
       title: "Claude Code 101",
+      track: "Claude Code",
       url: "https://academy.claude.com/courses/claude-code-101",
-      note: "Curso oficial para começar a trabalhar com Claude Code."
+      focus: "Fluxo Explore → Plan → Code → Commit, contexto, permissões e ferramentas.",
+      badge: "Curso com quiz e badge de conclusão."
+    },
+    {
+      title: "Introduction to evals",
+      track: "Claude Platform",
+      url: "https://academy.claude.com/courses/introduction-to-evals",
+      focus: "Construção de evals com dados próprios para comparar prompts e modelos.",
+      badge: "Quiz avaliado para obter badge de conclusão."
+    },
+    {
+      title: "Claude with Amazon Bedrock",
+      track: "Claude em cloud",
+      url: "https://academy.claude.com/courses/claude-with-amazon-bedrock",
+      focus: "Integração de Claude com Bedrock, RAG, agentes e implantação em AWS.",
+      badge: "Curso com quizzes e badge de conclusão."
+    },
+    {
+      title: "Claude on Google Cloud",
+      track: "Claude em cloud",
+      url: "https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai",
+      focus: "Claude no Google Cloud, tool use, RAG, agentes e padrões de produção.",
+      badge: "Curso com quizzes e badge de conclusão."
     }
   ],
   academy: {
@@ -33,65 +64,52 @@ window.STUDY_DATA = {
   },
   phaseLinks: [
     [
-      { title: "Anthropic Academy: AI capabilities and limitations", url: "https://academy.claude.com/courses/ai-capabilities-and-limitations" },
       { title: "Anthropic: tokens e embeddings", url: "https://academy.claude.com/tutorials/tokens-and-embeddings" },
       { title: "Claude Platform: prompt engineering", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" }
     ],
     [
-      { title: "Anthropic Academy: Building with the Claude API", url: "https://academy.claude.com/courses/building-with-the-claude-api" },
       { title: "Anthropic: contextual retrieval", url: "https://www.anthropic.com/news/contextual-retrieval" },
       { title: "pgvector: extensão vetorial para PostgreSQL", url: "https://github.com/pgvector/pgvector" }
     ],
     [
-      { title: "Anthropic Academy: Introduction to MCP", url: "https://academy.claude.com/courses/introduction-to-model-context-protocol" },
       { title: "Anthropic: Building effective agents", url: "https://www.anthropic.com/engineering/building-effective-agents" },
       { title: "Model Context Protocol: documentação", url: "https://modelcontextprotocol.io/introduction" }
     ],
     [
-      { title: "Anthropic Academy: Claude Code 101", url: "https://academy.claude.com/courses/claude-code-101" },
       { title: "Claude Code: boas práticas", url: "https://code.claude.com/docs/en/best-practices" },
       { title: "Claude Code: controle de custos e limites", url: "https://code.claude.com/docs/en/costs" }
     ],
     [
       { title: "OWASP: Top 10 para aplicações com LLM", url: "https://owasp.org/www-project-top-10-for-large-language-model-applications/" },
-      { title: "Anthropic: Building effective agents", url: "https://www.anthropic.com/engineering/building-effective-agents" },
-      { title: "Anthropic Academy: Building with the Claude API", url: "https://academy.claude.com/courses/building-with-the-claude-api" }
+      { title: "Anthropic: Building effective agents", url: "https://www.anthropic.com/engineering/building-effective-agents" }
     ],
     [
       { title: "AWS: IAM — controle de acesso", url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" },
-      { title: "Terraform: documentação oficial", url: "https://developer.hashicorp.com/terraform/docs" },
-      { title: "Anthropic Academy: Claude com Amazon Bedrock", url: "https://academy.claude.com/courses/claude-with-amazon-bedrock" }
+      { title: "Terraform: documentação oficial", url: "https://developer.hashicorp.com/terraform/docs" }
     ],
     [
       { title: "AWS: documentação de identidade e acesso", url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" },
-      { title: "AWS: documentação do Amazon S3", url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html" },
-      { title: "Anthropic Academy: Claude com Amazon Bedrock", url: "https://academy.claude.com/courses/claude-with-amazon-bedrock" }
+      { title: "AWS: documentação do Amazon S3", url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html" }
     ],
     [
       { title: "Microsoft Learn: Microsoft Entra ID", url: "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra" },
-      { title: "Microsoft Learn: Azure RBAC", url: "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview" },
-      { title: "Anthropic Academy: cursos oficiais", url: "https://academy.claude.com/products/platform" }
+      { title: "Microsoft Learn: Azure RBAC", url: "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview" }
     ],
     [
       { title: "Google Cloud: IAM", url: "https://cloud.google.com/iam/docs/overview" },
-      { title: "Google Cloud: visão geral do Cloud Run", url: "https://cloud.google.com/run/docs/overview/what-is-cloud-run" },
-      { title: "Anthropic Academy: Claude no Google Cloud", url: "https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai" }
+      { title: "Google Cloud: visão geral do Cloud Run", url: "https://cloud.google.com/run/docs/overview/what-is-cloud-run" }
     ]
   ],
   topicLinks: {
     3: [{ title: "Claude Platform: saídas estruturadas", url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs" }],
     5: [{ title: "PostgreSQL: tipos de índice", url: "https://www.postgresql.org/docs/current/indexes-types.html" }],
     6: [{ title: "Anthropic: contextual retrieval", url: "https://www.anthropic.com/news/contextual-retrieval" }],
-    7: [{ title: "Anthropic Academy: Introduction to evals", url: "https://academy.claude.com/courses/introduction-to-evals" }],
     8: [{ title: "Claude Platform: tool use", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" }],
-    9: [{ title: "Anthropic Academy: Introduction to MCP", url: "https://academy.claude.com/courses/introduction-to-model-context-protocol" }],
     10: [{ title: "Anthropic: Building effective agents", url: "https://www.anthropic.com/engineering/building-effective-agents" }],
     11: [{ title: "Claude Platform: gerenciamento de contexto", url: "https://platform.claude.com/docs/en/build-with-claude/context-windows" }],
     12: [{ title: "Claude Code: memória e CLAUDE.md", url: "https://code.claude.com/docs/en/memory" }],
-    13: [{ title: "Anthropic Academy: Claude Code 101", url: "https://academy.claude.com/courses/claude-code-101" }],
     14: [{ title: "GitHub Actions: documentação", url: "https://docs.github.com/en/actions" }],
     15: [{ title: "Claude Platform: prompt caching", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching" }],
-    16: [{ title: "Anthropic Academy: Introduction to evals", url: "https://academy.claude.com/courses/introduction-to-evals" }],
     17: [{ title: "OWASP: prompt injection prevention", url: "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html" }],
     18: [{ title: "OWASP: guardrails e segurança para LLMs", url: "https://owasp.org/www-project-top-10-for-large-language-model-applications/" }],
     19: [{ title: "OpenTelemetry: documentação", url: "https://opentelemetry.io/docs/" }],
