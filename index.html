@@ -101,6 +101,12 @@ footer{padding:0 2px}
 .course-card .b{margin-top:auto}
 .course-card a.b{display:inline-block;background:var(--accent);color:var(--onacc);text-decoration:none;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600}
 .course-badge{display:inline-block;padding:4px 9px;border-radius:99px;background:var(--bg);color:var(--accent);font-size:12px;font-weight:700}
+.course-progress{width:100%;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+.course-progress label{display:block;margin:8px 0;color:var(--mute);font-size:13px;font-weight:600}
+.course-progress select,.course-progress input{display:block;margin-top:4px;font-size:14px}
+.course-progress-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.course-progress-actions .b{margin:0}
+.course-progress-actions a{color:var(--accent);font-size:13px;font-weight:650}
 .academy-intro{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .academy-intro p{margin:5px 0;color:var(--mute)}
 .academy-intro a{color:var(--accent);font-weight:650}
@@ -172,7 +178,9 @@ const T0=[[0,"Como LLMs funcionam: tokens, contexto e parâmetros"],[0,"Embeddin
 [8,"Google Cloud: IAM e projetos"],[8,"Google Cloud: Cloud Run"],[8,"Google Cloud: IA gerenciada (Vertex AI)"]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let st={custom:[],data:{},sel:"t0"},db=null,urls=[],tt,activeExam=null,examResult=null,activeView="topic";
+const COURSE_STATUS_LABELS={"not-started":"Não iniciado","in-progress":"Em andamento","completed":"Concluído"};
+const COURSE_URLS=new Set(STUDY_DATA.courses.map(course=>safeHttpUrl(course.url)).filter(Boolean));
+let st={custom:[],data:{},sel:"t0",courseProgress:{}},db=null,urls=[],tt,activeExam=null,examResult=null,activeView="topic";
 try{const x=localStorage.getItem(K);if(x)st=normalizeState(JSON.parse(x))}catch(e){toast("Os dados locais não puderam ser lidos. Confira seu backup antes de continuar.")}
 const THEME_KEY=K+"-theme";
 try{const savedTheme=localStorage.getItem(THEME_KEY);if(savedTheme==="light"||savedTheme==="dark")document.documentElement.dataset.theme=savedTheme}catch(e){toast("A preferência de tema não pôde ser carregada.")}
@@ -190,6 +198,7 @@ function normalizeState(input){
  if(!input||typeof input!=="object"||Array.isArray(input))throw new Error("Estado inválido");
  if(input.custom!==undefined&&!Array.isArray(input.custom))throw new Error("Lista de tópicos inválida");
  if(input.data!==undefined&&(!input.data||typeof input.data!=="object"||Array.isArray(input.data)))throw new Error("Dados dos tópicos inválidos");
+ if(input.courseProgress!==undefined&&(!input.courseProgress||typeof input.courseProgress!=="object"||Array.isArray(input.courseProgress)))throw new Error("Progresso dos cursos inválido");
  const custom=input.custom||[],rawData=input.data||{};
  if(custom.length>100)throw new Error("Muitos tópicos");
  const ids=new Set();
@@ -213,10 +222,23 @@ function normalizeState(input){
   const e=d.exam&&typeof d.exam==="object"?d.exam:{},best=Number.isInteger(+e.best)&&+e.best>=0&&+e.best<=3?+e.best:0;
   data[id]={s,notes,q:questions,l:links,exam:{best,attempts:Number.isInteger(+e.attempts)&&+e.attempts>=0?Math.min(+e.attempts,100000):0,passed:e.passed===true}};
  }
+ const courseProgress=Object.create(null),rawCourseProgress=input.courseProgress||{};
+ if(Object.keys(rawCourseProgress).length>STUDY_DATA.courses.length)throw new Error("Há progresso para cursos desconhecidos");
+ for(const [rawUrl,record] of Object.entries(rawCourseProgress)){
+  const courseUrl=safeHttpUrl(rawUrl);
+  if(!courseUrl||!COURSE_URLS.has(courseUrl)||!record||typeof record!=="object"||Array.isArray(record))throw new Error("Registro de curso inválido");
+  if(!Object.prototype.hasOwnProperty.call(COURSE_STATUS_LABELS,record.status))throw new Error("Status de curso inválido");
+  if(record.badgeUrl!==undefined&&typeof record.badgeUrl!=="string")throw new Error("Link da badge inválido");
+  const rawBadgeUrl=(record.badgeUrl||"").trim();
+  if(rawBadgeUrl.length>2048)throw new Error("Link da badge muito longo");
+  const badgeUrl=rawBadgeUrl?safeHttpUrl(rawBadgeUrl):"";
+  if(rawBadgeUrl&&!badgeUrl)throw new Error("Use um link HTTP ou HTTPS válido para a badge");
+  courseProgress[courseUrl]={status:record.status,badgeUrl};
+ }
  const sel=typeof input.sel==="string"?input.sel:"t0";
  if(!/^t\d+$/.test(sel)&&!ids.has(sel))throw new Error("Tópico selecionado inválido");
  if(/^t\d+$/.test(sel)&&+sel.slice(1)>=T0.length)throw new Error("Tópico selecionado inexistente");
- return {custom:cleanCustom,data,sel};
+ return {custom:cleanCustom,data,sel,courseProgress};
 }
 function linkMarkup(item){const url=safeHttpUrl(item.url);return url?`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></li>`:""}
 function renderResources(t){
@@ -228,10 +250,10 @@ function renderAcademy(){
  activeView="academy";
  const tracks=[...new Set(STUDY_DATA.courses.map(course=>course.track))],catalogUrl=safeHttpUrl(STUDY_DATA.academy.url);
  $("#det").innerHTML=`<p class="ph">FORMAÇÃO OFICIAL</p><h1>Cursos e badges Anthropic</h1>
- <div class="academy-intro"><p>Trilhas e cursos oficiais organizados por assunto. Cada curso informa seus próprios requisitos para conclusão e badge.</p><p>Badge de conclusão não deve ser confundido com certificação profissional ou acreditação. Confira os critérios e a disponibilidade atualizados na página oficial.</p>${catalogUrl?`<a href="${esc(catalogUrl)}" target="_blank" rel="noopener noreferrer">Abrir catálogo Anthropic Academy</a>`:""}</div>
+ <div class="academy-intro"><p>Trilhas e cursos oficiais organizados por assunto. Cada curso informa seus próprios requisitos para conclusão e badge.</p><p>Registre o andamento e o link público da sua badge por curso. Esses dados ficam neste navegador e não são verificados automaticamente pela Anthropic; exporte um backup para levá-los a outro dispositivo.</p><p>Badge de conclusão não deve ser confundido com certificação profissional ou acreditação. Confira os critérios e a disponibilidade atualizados na página oficial.</p>${catalogUrl?`<a href="${esc(catalogUrl)}" target="_blank" rel="noopener noreferrer">Abrir catálogo Anthropic Academy</a>`:""}</div>
  ${tracks.map(track=>`<section class="course-track"><h2>${esc(track)}</h2><div class="course-grid">${STUDY_DATA.courses.filter(course=>course.track===track).map(course=>{
-  const courseUrl=safeHttpUrl(course.url);
-  return `<article class="course-card"><span class="course-badge">Badge de conclusão</span><h3>${esc(course.title)}</h3><p>${esc(course.focus)}</p><p class="subtle">${esc(course.badge)}</p>${courseUrl?`<a class="b" href="${esc(courseUrl)}" target="_blank" rel="noopener noreferrer">Acessar curso</a>`:""}</article>`;
+  const courseUrl=safeHttpUrl(course.url),progress=st.courseProgress[courseUrl]||{status:"not-started",badgeUrl:""},badgeUrl=safeHttpUrl(progress.badgeUrl);
+  return `<article class="course-card"><span class="course-badge">Badge de conclusão</span><h3>${esc(course.title)}</h3><p>${esc(course.focus)}</p><p class="subtle">${esc(course.badge)}</p><form class="course-progress" data-course-progress="${esc(courseUrl)}"><label>Status do curso<select name="status" aria-label="Status de ${esc(course.title)}">${Object.entries(COURSE_STATUS_LABELS).map(([value,label])=>`<option value="${value}"${progress.status===value?" selected":""}>${label}</option>`).join("")}</select></label><label>Link público da minha badge (opcional)<input type="url" name="badgeUrl" maxlength="2048" value="${esc(progress.badgeUrl)}" placeholder="https://..." aria-label="Link público da badge para ${esc(course.title)}"></label><div class="course-progress-actions"><button class="b" type="submit">Salvar meu progresso</button>${badgeUrl?`<a href="${esc(badgeUrl)}" target="_blank" rel="noopener noreferrer">Ver minha badge</a>`:""}</div></form>${courseUrl?`<a class="b" href="${esc(courseUrl)}" target="_blank" rel="noopener noreferrer">Acessar curso</a>`:""}</article>`;
  }).join("")}</div></section>`).join("")}`;
  side();
 }
@@ -354,9 +376,24 @@ $("#det").onclick=async e=>{
  else if(g.id=="dt"){const id=st.sel;st.custom=st.custom.filter(t=>t.id!=id);delete st.data[id];if(db){try{for(const x of await imgs.list(id))await imgs.del(x.id)}catch(x){toast("O tópico foi removido, mas não foi possível excluir todas as imagens.")}}st.sel="t0";activeExam=null;examResult=null;save();detail()}
 };
 $("#det").onsubmit=e=>{
- if(e.target.id!=="examForm")return;
+ const form=e.target;
+ if(form.matches("[data-course-progress]")){
+  e.preventDefault();
+  const courseUrl=safeHttpUrl(form.dataset.courseProgress),course=STUDY_DATA.courses.find(item=>safeHttpUrl(item.url)===courseUrl);
+  if(!courseUrl||!course||!COURSE_URLS.has(courseUrl))return toast("Curso inválido. Atualize a página e tente novamente.");
+  const values=new FormData(form),status=values.get("status"),rawBadgeUrl=String(values.get("badgeUrl")||"").trim();
+  if(!Object.prototype.hasOwnProperty.call(COURSE_STATUS_LABELS,status))return toast("Selecione um status válido para o curso.");
+  if(rawBadgeUrl.length>2048)return toast("O link da badge é muito longo.");
+  const badgeUrl=rawBadgeUrl?safeHttpUrl(rawBadgeUrl):"";
+  if(rawBadgeUrl&&!badgeUrl)return toast("Use um link HTTP ou HTTPS válido, sem credenciais.");
+  st.courseProgress[courseUrl]={status,badgeUrl};
+  if(!save())return;
+  renderAcademy();toast("Progresso do curso atualizado.");
+  return;
+ }
+ if(form.id!=="examForm")return;
  e.preventDefault();if(!activeExam||activeExam.topicId!==st.sel)return;
- const values=activeExam.questions.map((q,i)=>new FormData(e.target).get("a"+i));
+ const values=activeExam.questions.map((q,i)=>new FormData(form).get("a"+i));
  if(values.some(a=>a===null))return toast("Responda às três questões antes de ver o resultado.");
  const answers=values.map(Number);
  const score=activeExam.questions.reduce((n,q,i)=>n+(answers[i]===q[2]?1:0),0),d=D(st.sel);
