@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trilha de estudos 2026</title>
+<style>
+:root{--bg:#EEF1F5;--paper:#FBFCFD;--ink:#16233A;--mute:#5A6678;--line:#C9D1DC;--accent:#2446D8;--onacc:#fff;--done:#1E7F5C;--doing:#B7791F;--grid:rgba(36,70,216,.07);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101620;--paper:#17202E;--ink:#E4E9F2;--mute:#97A3B6;--line:#2B374A;--accent:#7C98FF;--onacc:#101620;--done:#4CC38F;--doing:#E0A64A;--grid:rgba(124,152,255,.07);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101620;--paper:#17202E;--ink:#E4E9F2;--mute:#97A3B6;--line:#2B374A;--accent:#7C98FF;--onacc:#101620;--done:#4CC38F;--doing:#E0A64A;--grid:rgba(124,152,255,.07);color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:24px;max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;margin:0}
+header{grid-column:1/-1}
+header h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.01em}
+#pct{color:var(--mute);margin:6px 0 10px;font-size:14px}
+#bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
+#bar i{height:8px;border-radius:2px;background:linear-gradient(90deg,var(--done) var(--f),var(--line) var(--f))}
+nav{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px 8px 12px;align-self:start}
+#list h2{font-size:15px;margin:14px 8px 4px;color:var(--mute);font-weight:600}
+.tp{display:block;width:100%;text-align:left;background:none;border:0;border-left:4px solid var(--line);border-radius:0 4px 4px 0;padding:7px 10px;margin:2px 0;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.tp.s1{border-left-color:var(--doing)}.tp.s2{border-left-color:var(--done);color:var(--mute);text-decoration:line-through;text-decoration-color:var(--line)}
+.tp:hover{background:var(--bg)}.tp.on{background:var(--bg);font-weight:600;outline:2px solid var(--accent);outline-offset:-2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.file:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.add{display:flex;flex-direction:column;gap:6px;margin:14px 8px 0;padding-top:12px;border-top:1px solid var(--line)}
+main{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:20px;min-width:0}
+.ph{margin:0;color:var(--mute);font-size:14px}
+main h1{font-size:clamp(22px,4vw,30px);margin:2px 0 14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--ink);padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--accent);color:var(--onacc);font-weight:600}
+section{margin-top:24px}
+section h3{font-size:19px;margin-bottom:8px}
+textarea,input,select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:8px 10px}
+textarea{min-height:160px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row input{flex:1 1 180px;width:auto}
+button.b,.file{display:inline-block;background:var(--accent);color:var(--onacc);border:0;border-radius:5px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+button.g{background:none;border:1px solid var(--line);color:var(--ink);border-radius:5px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+li span,li a{flex:1;min-width:0;overflow-wrap:anywhere}li a{color:var(--accent)}
+li.dn span{text-decoration:line-through;color:var(--mute)}
+li button{background:none;border:0;color:var(--mute);cursor:pointer;font-size:14px;padding:2px 6px}
+.empty{color:var(--mute);font-size:14px;margin:0}
+.im{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:10px}
+.im div{position:relative}.im img{width:100%;height:100px;object-fit:cover;border-radius:5px;border:1px solid var(--line);cursor:zoom-in;display:block}
+.im button{position:absolute;top:4px;right:4px;background:var(--paper);border:1px solid var(--line);border-radius:4px;color:var(--ink);cursor:pointer;font-size:12px;padding:2px 6px}
+.mute{color:var(--mute);font-size:14px}
+footer{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:13px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out;z-index:9}
+#lb img{max-width:100%;max-height:100%}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:5px;font-size:14px;display:none;z-index:10}
+@media (max-width:760px){.app{grid-template-columns:1fr}#list{max-height:34vh;overflow:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<h1>Trilha de estudos 2026</h1>
+<p id="pct"></p>
+<div id="bar" aria-hidden="true"></div>
+</header>
+<nav aria-label="Tópicos">
+<div id="list"></div>
+<form class="add" id="nf">
+<input id="nn" placeholder="Novo tópico" aria-label="Nome do novo tópico" required>
+<select id="np" aria-label="Fase do novo tópico"></select>
+<button class="b" type="submit">Adicionar tópico</button>
+</form>
+</nav>
+<main id="det" aria-live="polite"></main>
+<footer>
+<span>Tudo fica salvo neste navegador. Limpar os dados do site apaga os estudos, então faça backup de vez em quando.</span>
+<button class="g" id="ex">Exportar backup</button>
+<label class="g" style="cursor:pointer">Importar backup (substitui tudo)<input id="im" type="file" accept="application/json" hidden></label>
+</footer>
+</div>
+<div id="lb"><img alt=""></div>
+<div id="toast" role="status"></div>
+<script>
+const K="trilha-estudos-v2";
+const PH=["LLMs e embeddings","RAG aplicado","Agentes e MCP","IA no trabalho","Segurança e produção de IA","Cloud: conceitos","AWS","Azure","Google Cloud"];
+const T0=[[0,"Como LLMs funcionam: tokens, contexto e parâmetros"],[0,"Embeddings e busca semântica"],[0,"Prompt e context engineering"],[0,"Saída estruturada (JSON e schemas)"],
+[1,"Chunking e ingestão de documentos"],[1,"Bancos vetoriais (pgvector e similares)"],[1,"Busca híbrida e reranking"],[1,"Avaliação de RAG"],
+[2,"Tool calling"],[2,"MCP: criar servidor e cliente"],[2,"Agentes e orquestração (LangGraph, Agent SDKs)"],[2,"Memória e estado de agentes"],
+[3,"Skills e agentes de código"],[3,"Code review com IA"],[3,"Automação com GitHub Actions e IA"],[3,"Reduzir consumo de tokens e cache de prompt"],
+[4,"Evals de ponta a ponta"],[4,"Prompt injection (OWASP GenAI)"],[4,"Guardrails"],[4,"Observabilidade e tracing de LLMs"],[4,"Custo e latência"],
+[5,"IAM, permissões e menor privilégio"],[5,"Redes: VPC, DNS e regiões"],[5,"Docker e contêineres"],[5,"Serverless e funções"],[5,"Bancos e armazenamento gerenciados"],[5,"Infra como código (Terraform)"],[5,"Custos e billing na nuvem"],
+[6,"AWS: IAM e S3"],[6,"AWS: Lambda e API Gateway"],[6,"AWS: ECS e Fargate"],[6,"AWS: Bedrock"],
+[7,"Azure: Entra ID e RBAC"],[7,"Azure: Container Apps e Functions"],[7,"Azure: serviços de IA (OpenAI)"],
+[8,"Google Cloud: IAM e projetos"],[8,"Google Cloud: Cloud Run"],[8,"Google Cloud: IA gerenciada (Vertex AI)"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={custom:[],data:{},sel:"t0"},db=null,urls=[],tt;
+try{const x=localStorage.getItem(K);if(x)st=Object.assign(st,JSON.parse(x))}catch(e){}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(tt);tt=setTimeout(()=>t.style.display="none",3500)}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){toast("Não foi possível salvar neste navegador.")}}
+const topics=()=>[...T0.map((x,i)=>({id:"t"+i,p:x[0],n:x[1]})),...st.custom];
+const D=id=>st.data[id]||(st.data[id]={s:0,notes:"",q:[],l:[]});
+/* imagens: IndexedDB */
+const req=r=>new Promise((a,b)=>{r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
+function openDB(){return new Promise((a,b)=>{const r=indexedDB.open("trilha-img",1);r.onupgradeneeded=()=>r.result.createObjectStore("i",{keyPath:"id",autoIncrement:true}).createIndex("t","t");r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)})}
+const os=m=>db.transaction("i",m).objectStore("i");
+const imgs={add:(t,b)=>req(os("readwrite").add({t,b})),list:t=>req(os("readonly").index("t").getAll(t)),all:()=>req(os("readonly").getAll()),del:id=>req(os("readwrite").delete(id)),clear:()=>req(os("readwrite").clear())};
+/* barra lateral */
+function side(){
+ const ts=topics();
+ $("#bar").innerHTML=PH.map((p,i)=>{const a=ts.filter(t=>t.p==i),d=a.filter(t=>D(t.id).s==2).length;return `<i title="${esc(p)}: ${d}/${a.length}" style="--f:${a.length?d/a.length*100:0}%"></i>`}).join("");
+ $("#pct").textContent=ts.filter(t=>D(t.id).s==2).length+" de "+ts.length+" tópicos concluídos";
+ $("#list").innerHTML=PH.map((p,i)=>`<h2>${esc(p)}</h2>`+ts.filter(t=>t.p==i).map(t=>`<button class="tp s${D(t.id).s}${t.id==st.sel?" on":""}" data-id="${t.id}">${esc(t.n)}</button>`).join("")).join("");
+}
+/* detalhe do tópico */
+function detail(){
+ const ts=topics(),t=ts.find(x=>x.id==st.sel)||ts[0];st.sel=t.id;const d=D(t.id);
+ $("#det").innerHTML=`<p class="ph">${esc(PH[t.p])}</p><h1>${esc(t.n)}</h1>
+ <div class="seg" role="group" aria-label="Status do tópico">${["A estudar","Estudando","Concluído"].map((n,i)=>`<button data-s="${i}" class="${d.s==i?"on":""}" aria-pressed="${d.s==i}">${n}</button>`).join("")}</div>
+ <section><h3>Anotações</h3><textarea id="nt" placeholder="O que você aprendeu, trechos de código, resumos...">${esc(d.notes)}</textarea></section>
+ <section><h3>Dúvidas</h3><ul id="ql"></ul><div class="row"><input id="qi" placeholder="Escreva uma dúvida" aria-label="Nova dúvida"><button class="b" id="qa">Adicionar dúvida</button></div></section>
+ <section><h3>Links</h3><ul id="ll"></ul><div class="row"><input id="lu" placeholder="https://exemplo.com/artigo" aria-label="Endereço do link"><input id="lt" placeholder="Título (opcional)" aria-label="Título do link"><button class="b" id="la">Salvar link</button></div></section>
+ <section><h3>Imagens</h3><div id="ig" class="im"></div><label class="file">Adicionar imagem<input id="if" type="file" accept="image/*" multiple hidden></label> <span class="mute">ou cole uma imagem com Ctrl+V</span></section>
+ ${t.id[0]=="c"?`<section><button class="g" id="dt">Excluir este tópico</button></section>`:""}`;
+ lists(t.id);images(t.id);side();
+}
+function lists(id){
+ const d=D(id);
+ $("#ql").innerHTML=d.q.length?d.q.map((q,i)=>`<li class="${q.d?"dn":""}"><input type="checkbox" data-q="${i}" ${q.d?"checked":""} aria-label="Dúvida resolvida" style="width:auto;margin-top:5px"><span>${esc(q.t)}</span><button data-qx="${i}" aria-label="Excluir dúvida">Excluir</button></li>`).join(""):`<li style="border:0"><p class="empty">Nenhuma dúvida ainda. Escreva abaixo o que ficou confuso.</p></li>`;
+ $("#ll").innerHTML=d.l.length?d.l.map((l,i)=>`<li><a href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">${esc(l.t||l.u)}</a><button data-lx="${i}" aria-label="Excluir link">Excluir</button></li>`).join(""):`<li style="border:0"><p class="empty">Nenhum link salvo.</p></li>`;
+}
+async function images(id){
+ urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+ const box=$("#ig");if(!box)return;
+ if(!db){box.innerHTML=`<p class="empty">Este navegador não permite salvar imagens.</p>`;return}
+ try{const a=await imgs.list(id);if(st.sel!=id)return;
+  box.innerHTML=a.map(x=>{const u=URL.createObjectURL(x.b);urls.push(u);return `<div><img src="${u}" alt="Imagem salva" data-big="${u}"><button data-ix="${x.id}" aria-label="Excluir imagem">Excluir</button></div>`}).join("")||`<p class="empty" style="grid-column:1/-1">Nenhuma imagem salva.</p>`;
+ }catch(e){box.innerHTML=`<p class="empty">Erro ao ler as imagens.</p>`}
+}
+async function addFiles(fs){
+ if(!db)return toast("Este navegador não permite salvar imagens.");
+ let n=0;for(const f of fs){if(!f.type.startsWith("image/"))continue;try{await imgs.add(st.sel,f);n++}catch(e){toast("Não foi possível salvar a imagem.")}}
+ if(n){images(st.sel);toast(n+" imagem(ns) salva(s).")}
+}
+/* eventos */
+$("#list").onclick=e=>{const b=e.target.closest(".tp");if(!b)return;st.sel=b.dataset.id;save();detail();if(innerWidth<760)$("#det").scrollIntoView({behavior:"smooth"})};
+$("#det").onclick=async e=>{
+ const g=e.target,d=D(st.sel);
+ if(g.dataset.s!==undefined){d.s=+g.dataset.s;save();detail()}
+ else if(g.id=="qa")addQ();
+ else if(g.id=="la")addL();
+ else if(g.dataset.qx!==undefined){d.q.splice(+g.dataset.qx,1);save();lists(st.sel)}
+ else if(g.dataset.lx!==undefined){d.l.splice(+g.dataset.lx,1);save();lists(st.sel)}
+ else if(g.dataset.q!==undefined){d.q[+g.dataset.q].d=g.checked;save();lists(st.sel)}
+ else if(g.dataset.ix){try{await imgs.del(+g.dataset.ix)}catch(x){}images(st.sel)}
+ else if(g.dataset.big){$("#lb img").src=g.dataset.big;$("#lb").style.display="flex"}
+ else if(g.id=="dt"){const id=st.sel;st.custom=st.custom.filter(t=>t.id!=id);delete st.data[id];if(db){try{(await imgs.list(id)).forEach(x=>imgs.del(x.id))}catch(x){}}st.sel="t0";save();detail()}
+};
+$("#det").oninput=e=>{if(e.target.id=="nt"){D(st.sel).notes=e.target.value;clearTimeout(window._s);window._s=setTimeout(save,300)}};
+$("#det").onchange=e=>{if(e.target.id=="if"){addFiles([...e.target.files]);e.target.value=""}};
+$("#det").onkeydown=e=>{if(e.key=="Enter"){if(e.target.id=="qi")addQ();if(e.target.id=="lu"||e.target.id=="lt")addL()}};
+function addQ(){const i=$("#qi"),v=i.value.trim();if(!v)return;D(st.sel).q.push({t:v,d:false});i.value="";save();lists(st.sel)}
+function addL(){let u=$("#lu").value.trim();if(!u)return;if(!/^https?:\/\//i.test(u))u="https://"+u;if(!/^https?:\/\/[^\s.]+\.[^\s]+/i.test(u))return toast("Endereço de link inválido.");D(st.sel).l.push({u,t:$("#lt").value.trim()});save();lists(st.sel);$("#lu").value="";$("#lt").value=""}
+document.addEventListener("paste",e=>{const f=[...(e.clipboardData?.files||[])].filter(x=>x.type.startsWith("image/"));if(f.length){e.preventDefault();addFiles(f)}});
+$("#lb").onclick=()=>$("#lb").style.display="none";
+document.addEventListener("keydown",e=>{if(e.key=="Escape")$("#lb").style.display="none"});
+$("#np").innerHTML=PH.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join("");
+$("#nf").onsubmit=e=>{e.preventDefault();const n=$("#nn").value.trim();if(!n)return;const id="c"+Date.now();st.custom.push({id,p:+$("#np").value,n});st.sel=id;$("#nn").value="";save();detail()};
+/* backup */
+const rd=b=>new Promise(a=>{const r=new FileReader();r.onload=()=>a(r.result);r.readAsDataURL(b)});
+$("#ex").onclick=async()=>{
+ const out={v:1,st,imgs:[]};
+ if(db)try{for(const x of await imgs.all())out.imgs.push({t:x.t,u:await rd(x.b)})}catch(e){}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:"application/json"}));a.download="trilha-estudos-backup.json";a.click();
+};
+$("#im").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const o=JSON.parse(await f.text());if(!o.st)throw 0;st=Object.assign({custom:[],data:{},sel:"t0"},o.st);
+  if(db){await imgs.clear();for(const x of o.imgs||[])await imgs.add(x.t,await (await fetch(x.u)).blob())}
+  save();detail();toast("Backup importado.")}catch(x){toast("Arquivo de backup inválido.")}
+ e.target.value="";
+};
+openDB().then(d=>{db=d}).catch(()=>{}).finally(detail);
+</script>
+</body>
+</html>
