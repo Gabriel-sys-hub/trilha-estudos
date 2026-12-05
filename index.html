@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Trilha prática de estudos em IA, Claude, segurança e cloud, com recursos e avaliações por tópico.">
 <title>Trilha de estudos 2026</title>
 <style>
-:root{--bg:#EEF1F5;--paper:#FBFCFD;--ink:#16233A;--mute:#5A6678;--line:#C9D1DC;--accent:#2446D8;--onacc:#fff;--done:#1E7F5C;--doing:#B7791F;--grid:rgba(36,70,216,.07);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101620;--paper:#17202E;--ink:#E4E9F2;--mute:#97A3B6;--line:#2B374A;--accent:#7C98FF;--onacc:#101620;--done:#4CC38F;--doing:#E0A64A;--grid:rgba(124,152,255,.07);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101620;--paper:#17202E;--ink:#E4E9F2;--mute:#97A3B6;--line:#2B374A;--accent:#7C98FF;--onacc:#101620;--done:#4CC38F;--doing:#E0A64A;--grid:rgba(124,152,255,.07);color-scheme:dark}
+:root{--bg:#f3f4ef;--paper:#fffefa;--ink:#1d3029;--mute:#65746c;--line:#d5ddd6;--accent:#176b57;--onacc:#fff;--done:#277454;--doing:#aa642d;--grid:rgba(23,107,87,.045);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a17;--paper:#1a2621;--ink:#e7eee9;--mute:#a3b2a8;--line:#33443a;--accent:#70c4a4;--onacc:#102019;--done:#69c797;--doing:#edb16e;--grid:rgba(112,196,164,.045);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111a17;--paper:#1a2621;--ink:#e7eee9;--mute:#a3b2a8;--line:#33443a;--accent:#70c4a4;--onacc:#102019;--done:#69c797;--doing:#edb16e;--grid:rgba(112,196,164,.045);color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
@@ -53,21 +54,77 @@ li button{background:none;border:0;color:var(--mute);cursor:pointer;font-size:14
 footer{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:13px}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out;z-index:9}
 #lb img{max-width:100%;max-height:100%}
-#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:5px;font-size:14px;display:none;z-index:10}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;display:none;z-index:10}
+.app{max-width:1180px;gap:20px;padding:28px 20px 44px}
+nav,main{border-radius:14px;box-shadow:0 12px 32px rgba(21,46,36,.055)}
+nav{padding:14px 12px 16px}
+main{padding:clamp(18px,3vw,30px)}
+header{padding:4px 2px 6px}
+header .header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+header .header-top button{flex:none;margin-top:8px}
+header .eyebrow{margin:0 0 7px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+header .lead{max-width:680px;margin:9px 0 13px;color:var(--mute)}
+header h1{letter-spacing:-.025em}
+#bar{gap:4px;margin-top:8px}
+#bar i{height:7px;border-radius:8px}
+#list h2{margin-top:16px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.tp{padding:8px 10px;border-radius:0 8px 8px 0;font-size:14px}
+.tp.on{outline-offset:-2px}
+main h1{letter-spacing:-.02em}
+section{margin-top:28px}
+section h3{font-size:18px}
+button.b,.file{border-radius:8px;transition:filter .15s,transform .15s}
+button.b:hover,.file:hover{filter:brightness(1.07);transform:translateY(-1px)}
+button.g{border-radius:8px}
+textarea,input,select{border-radius:8px}
+footer{padding:0 2px}
+.plan,.resource-card,.exam-card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.plan h3,.resource-card h3,.exam-card h3{margin:0 0 8px}
+.plan p,.resource-card p,.exam-card p{margin:6px 0;color:var(--mute);font-size:14px}
+.plan ul,.resource-list{display:grid;gap:7px;margin:10px 0 0}
+.plan li,.resource-list li{border:0;padding:0;display:block}
+.resource-list a{color:var(--accent);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+.resource-list a:hover{text-decoration-thickness:2px}
+.resource-list small{display:block;color:var(--mute);font-size:12px}
+.academy-note{border-left:3px solid var(--accent);padding:8px 12px;margin:14px 0 0;color:var(--mute);font-size:13px}
+.exam-card{background:color-mix(in srgb,var(--paper) 78%,var(--accent) 4%)}
+.exam-intro{margin-bottom:14px!important}
+.exam-question{margin:18px 0;padding:0;border:0}
+.exam-question legend{font-weight:650;margin-bottom:9px}
+.exam-option{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+.exam-option:hover{border-color:var(--accent)}
+.exam-option input{width:auto;margin:4px 0 0;accent-color:var(--accent)}
+.exam-feedback{margin-top:14px;padding:12px;border-radius:8px;background:var(--paper)}
+.exam-feedback.pass{border:1px solid var(--done)}
+.exam-feedback.fail{border:1px solid var(--doing)}
+.exam-feedback li{display:block;border:0;padding:7px 0}
+.exam-feedback strong{color:var(--ink)}
+.exam-status{display:inline-block;margin:8px 0;padding:4px 9px;border-radius:99px;background:var(--paper);font-size:12px;font-weight:650}
+.exam-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.subtle{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 @media (max-width:760px){.app{grid-template-columns:1fr}#list{max-height:34vh;overflow:auto}}
+@media (max-width:480px){.app{padding:18px 12px 32px;gap:14px}header .header-top{align-items:center}header .header-top button{margin-top:0;padding:6px 9px;font-size:12px}footer{font-size:12px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
+<div class="header-top">
+<div>
+<p class="eyebrow">Aprender com intenção</p>
 <h1>Trilha de estudos 2026</h1>
+</div>
+<button class="g" id="theme" type="button" aria-label="Alternar tema claro e escuro">Tema escuro</button>
+</div>
+<p class="lead">Uma trilha prática para aprender IA, construir com Claude e chegar à produção com segurança.</p>
 <p id="pct"></p>
 <div id="bar" aria-hidden="true"></div>
 </header>
 <nav aria-label="Tópicos">
 <div id="list"></div>
 <form class="add" id="nf">
-<input id="nn" placeholder="Novo tópico" aria-label="Nome do novo tópico" required>
+<input id="nn" placeholder="Novo tópico" aria-label="Nome do novo tópico" maxlength="160" required>
 <select id="np" aria-label="Fase do novo tópico"></select>
 <button class="b" type="submit">Adicionar tópico</button>
 </form>
@@ -81,6 +138,7 @@ footer{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;c
 </div>
 <div id="lb"><img alt=""></div>
 <div id="toast" role="status"></div>
+<script src="study-data.js"></script>
 <script>
 const K="trilha-estudos-v2";
 const PH=["LLMs e embeddings","RAG aplicado","Agentes e MCP","IA no trabalho","Segurança e produção de IA","Cloud: conceitos","AWS","Azure","Google Cloud"];
@@ -95,34 +153,132 @@ const T0=[[0,"Como LLMs funcionam: tokens, contexto e parâmetros"],[0,"Embeddin
 [8,"Google Cloud: IAM e projetos"],[8,"Google Cloud: Cloud Run"],[8,"Google Cloud: IA gerenciada (Vertex AI)"]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let st={custom:[],data:{},sel:"t0"},db=null,urls=[],tt;
-try{const x=localStorage.getItem(K);if(x)st=Object.assign(st,JSON.parse(x))}catch(e){}
+let st={custom:[],data:{},sel:"t0"},db=null,urls=[],tt,activeExam=null,examResult=null;
+try{const x=localStorage.getItem(K);if(x)st=normalizeState(JSON.parse(x))}catch(e){toast("Os dados locais não puderam ser lidos. Confira seu backup antes de continuar.")}
+const THEME_KEY=K+"-theme";
+try{const savedTheme=localStorage.getItem(THEME_KEY);if(savedTheme==="light"||savedTheme==="dark")document.documentElement.dataset.theme=savedTheme}catch(e){toast("A preferência de tema não pôde ser carregada.")}
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(tt);tt=setTimeout(()=>t.style.display="none",3500)}
-function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){toast("Não foi possível salvar neste navegador.")}}
+function save(){try{localStorage.setItem(K,JSON.stringify(st));return true}catch(e){toast("Não foi possível salvar neste navegador.");return false}}
 const topics=()=>[...T0.map((x,i)=>({id:"t"+i,p:x[0],n:x[1]})),...st.custom];
-const D=id=>st.data[id]||(st.data[id]={s:0,notes:"",q:[],l:[]});
+function D(id){
+ if(!st.data[id])st.data[id]={s:0,notes:"",q:[],l:[],exam:{best:0,attempts:0,passed:false}};
+ const d=st.data[id];if(!d.exam)d.exam={best:0,attempts:0,passed:false};return d;
+}
+function safeHttpUrl(value){
+ try{const u=new URL(String(value));return (u.protocol==="https:"||u.protocol==="http:")&&!u.username&&!u.password?u.href:null}catch(e){return null}
+}
+function normalizeState(input){
+ if(!input||typeof input!=="object"||Array.isArray(input))throw new Error("Estado inválido");
+ if(input.custom!==undefined&&!Array.isArray(input.custom))throw new Error("Lista de tópicos inválida");
+ if(input.data!==undefined&&(!input.data||typeof input.data!=="object"||Array.isArray(input.data)))throw new Error("Dados dos tópicos inválidos");
+ const custom=input.custom||[],rawData=input.data||{};
+ if(custom.length>100)throw new Error("Muitos tópicos");
+ const ids=new Set();
+ const cleanCustom=custom.map(t=>{
+  if(!t||typeof t!=="object"||!/^c\d+$/.test(String(t.id))||ids.has(String(t.id))||!Number.isInteger(+t.p)||+t.p<0||+t.p>=PH.length||typeof t.n!=="string"||!t.n.trim()||t.n.length>160)throw new Error("Tópico inválido");
+  ids.add(String(t.id));return {id:String(t.id),p:+t.p,n:t.n.trim()};
+ });
+ const data=Object.create(null);
+ for(const [id,d] of Object.entries(rawData)){
+  if(!/^t\d+$/.test(id)&&!ids.has(id))throw new Error("Identificador de tópico inválido");
+  if(/^t\d+$/.test(id)&&+id.slice(1)>=T0.length)throw new Error("Tópico inexistente");
+  if(!d||typeof d!=="object"||Array.isArray(d))throw new Error("Anotação inválida");
+  const s=Number.isInteger(+d.s)&&+d.s>=0&&+d.s<=2?+d.s:0;
+  if(d.notes!==undefined&&typeof d.notes!=="string")throw new Error("Anotações inválidas");
+  const notes=d.notes||"";if(notes.length>200000)throw new Error("Anotações muito grandes");
+  const q=Array.isArray(d.q)?d.q:[],l=Array.isArray(d.l)?d.l:[];
+  if((d.q!==undefined&&!Array.isArray(d.q))||(d.l!==undefined&&!Array.isArray(d.l)))throw new Error("Lista do tópico inválida");
+  if(q.length>1000||l.length>1000)throw new Error("Lista muito grande");
+  const questions=q.map(x=>{if(!x||typeof x.t!=="string"||x.t.length>3000||x.d!==undefined&&typeof x.d!=="boolean")throw new Error("Dúvida inválida");return {t:x.t,d:!!x.d}});
+  const links=l.map(x=>{const u=x&&safeHttpUrl(x.u);if(!u||typeof x.t!=="string"||x.t.length>300)throw new Error("Link inválido");return {u,t:x.t}});
+  const e=d.exam&&typeof d.exam==="object"?d.exam:{},best=Number.isInteger(+e.best)&&+e.best>=0&&+e.best<=3?+e.best:0;
+  data[id]={s,notes,q:questions,l:links,exam:{best,attempts:Number.isInteger(+e.attempts)&&+e.attempts>=0?Math.min(+e.attempts,100000):0,passed:e.passed===true}};
+ }
+ const sel=typeof input.sel==="string"?input.sel:"t0";
+ if(!/^t\d+$/.test(sel)&&!ids.has(sel))throw new Error("Tópico selecionado inválido");
+ if(/^t\d+$/.test(sel)&&+sel.slice(1)>=T0.length)throw new Error("Tópico selecionado inexistente");
+ return {custom:cleanCustom,data,sel};
+}
+const courseByPhase={0:[1,0],1:[2],2:[3,2],3:[4,2],4:[2],5:[2],6:[2],7:[2],8:[2]};
+function linkMarkup(item){const url=safeHttpUrl(item.url);return url?`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></li>`:""}
+function renderResources(t){
+ const id=t.id[0]=="t"?+t.id.slice(1):-1,links=[...(STUDY_DATA.phaseLinks[t.p]||[])];
+ if(STUDY_DATA.topicLinks[id])links.unshift(...STUDY_DATA.topicLinks[id]);
+ const courses=(courseByPhase[t.p]||[]).map(i=>STUDY_DATA.courses[i]).filter(Boolean);
+ return `<section class="resource-card"><h3>Estude este tópico</h3><p>Comece pelo material da fase e escolha uma leitura complementar.</p><ul class="resource-list">${links.map(linkMarkup).join("")}${courses.map(linkMarkup).join("")}${linkMarkup(STUDY_DATA.academy)}</ul><p class="academy-note">Formação Anthropic: cursos gratuitos com avaliações e, em cursos específicos, badge de conclusão. Consulte os critérios atuais no curso; badge de curso não equivale necessariamente a uma certificação profissional.</p></section>`;
+}
+function renderWeeklyPlan(t){
+ const ts=topics(),unfinished=ts.filter(x=>x.p===t.p&&D(x.id).s!==2),focus=unfinished.slice(0,3);
+ const review=ts.filter(x=>x.p<t.p&&D(x.id).s===2).slice(-1);
+ const items=[...focus.map(x=>`<li><strong>Avançar:</strong> ${esc(x.n)}</li>`),...review.map(x=>`<li><strong>Revisar:</strong> ${esc(x.n)}</li>`)];
+ if(!items.length)return `<section class="plan"><h3>Foco da semana</h3><p>Fase concluída. Escolha um tópico para revisão ou avance para a próxima fase.</p></section>`;
+ return `<section class="plan"><h3>Foco sugerido da semana</h3><p>Plano curto com base no seu progresso; ajuste ao tempo que você tiver.</p><ul>${items.join("")}</ul></section>`;
+}
+function quizItems(t){
+ const id=t.id[0]=="t"?+t.id.slice(1):-1,pool=STUDY_DATA.phaseQuestions[t.p]||STUDY_DATA.phaseQuestions[0];
+ const focused=STUDY_DATA.topicQuestions[id]||[`Qual evidência demonstra melhor que você aprendeu “${t.n}”?`,["Resolver um caso novo, explicar as decisões e verificar o resultado.", "Memorizar o título sem conseguir aplicá-lo.", "Aceitar uma resposta sem conferir.", "Pular a prática e seguir adiante."],0,"Aplicar o conceito em uma situação nova e verificar o resultado é uma evidência mais forte de aprendizagem."];
+ const shuffled=[...pool];for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}
+ return [focused,...shuffled.slice(0,2)].map(q=>{
+  const options=q[1].map((text,index)=>({text,index}));
+  for(let i=options.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]]}
+  return [q[0],options.map(o=>o.text),options.findIndex(o=>o.index===q[2]),q[3]];
+ });
+}
+function renderExam(t){
+ const record=D(t.id).exam,questions=activeExam&&activeExam.topicId===t.id?activeExam.questions:null;
+ let status=record.attempts?`<span class="exam-status">${record.passed?"Aprovado no simulado":"Melhor resultado: "+record.best+"/3"} · ${record.attempts} tentativa(s)</span>`:"";
+ let content="";
+ if(!questions)content=`<p class="exam-intro">Simulado autoral de 3 questões situacionais. Acerte pelo menos 2 para validar a revisão; não é uma prova oficial da Anthropic.</p>${status}<div class="exam-actions"><button class="b" type="button" id="examStart">Iniciar prova</button></div>`;
+ else if(examResult&&examResult.topicId===t.id){
+  const passed=examResult.score>=2;
+  content=`<div class="exam-feedback ${passed?"pass":"fail"}" role="status"><strong>${passed?"Revisão validada":"Ainda vale revisar"}</strong><p>Você acertou ${examResult.score} de 3. ${passed?"Bom trabalho — continue praticando.":"Leia as explicações e tente novamente."}</p><ol>${questions.map((q,i)=>`<li><strong>${i+1}. ${examResult.answers[i]===q[2]?"Correta":"Reveja"}.</strong> ${esc(q[3])}<br><span class="subtle">Resposta: ${esc(q[1][q[2]])}</span></li>`).join("")}</ol></div>${status}<div class="exam-actions"><button class="b" type="button" id="examStart">Nova tentativa</button></div>`;
+ }else{
+  content=`<p class="exam-intro">Escolha uma resposta por questão. O simulado usa situações originais e não reproduz exames oficiais.</p><form id="examForm">${questions.map((q,i)=>`<fieldset class="exam-question"><legend>${i+1}. ${esc(q[0])}</legend>${q[1].map((o,j)=>`<label class="exam-option"><input type="radio" name="a${i}" value="${j}" required><span>${esc(o)}</span></label>`).join("")}</fieldset>`).join("")}<button class="b" type="submit">Ver resultado</button></form>`;
+ }
+ return `<section class="exam-card" aria-labelledby="examTitle"><h3 id="examTitle">Prova de fixação</h3>${content}</section>`;
+}
 /* imagens: IndexedDB */
 const req=r=>new Promise((a,b)=>{r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
 function openDB(){return new Promise((a,b)=>{const r=indexedDB.open("trilha-img",1);r.onupgradeneeded=()=>r.result.createObjectStore("i",{keyPath:"id",autoIncrement:true}).createIndex("t","t");r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)})}
 const os=m=>db.transaction("i",m).objectStore("i");
 const imgs={add:(t,b)=>req(os("readwrite").add({t,b})),list:t=>req(os("readonly").index("t").getAll(t)),all:()=>req(os("readonly").getAll()),del:id=>req(os("readwrite").delete(id)),clear:()=>req(os("readwrite").clear())};
+const MAX_IMAGE_BYTES=8*1024*1024,MAX_BACKUP_BYTES=20*1024*1024;
+function imageBlobFromDataUrl(value){
+ const m=/^data:(image\/[a-z0-9.+-]+);base64,([A-Za-z0-9+/]*={0,2})$/i.exec(value);
+ if(!m)throw new Error("O backup contém uma imagem em formato inválido.");
+ const raw=atob(m[2]);if(!raw.length||raw.length>MAX_IMAGE_BYTES)throw new Error("Uma imagem do backup é vazia ou excede 8 MB.");
+ const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ return new Blob([bytes],{type:m[1]});
+}
+function replaceImages(items){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction("i","readwrite"),store=tx.objectStore("i");store.clear();
+  for(const item of items)store.add({t:item.t,b:item.b});
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error("Falha ao importar imagens."));
+  tx.onabort=()=>reject(tx.error||new Error("Importação de imagens cancelada."));
+ });
+}
 /* barra lateral */
 function side(){
  const ts=topics();
  $("#bar").innerHTML=PH.map((p,i)=>{const a=ts.filter(t=>t.p==i),d=a.filter(t=>D(t.id).s==2).length;return `<i title="${esc(p)}: ${d}/${a.length}" style="--f:${a.length?d/a.length*100:0}%"></i>`}).join("");
- $("#pct").textContent=ts.filter(t=>D(t.id).s==2).length+" de "+ts.length+" tópicos concluídos";
- $("#list").innerHTML=PH.map((p,i)=>`<h2>${esc(p)}</h2>`+ts.filter(t=>t.p==i).map(t=>`<button class="tp s${D(t.id).s}${t.id==st.sel?" on":""}" data-id="${t.id}">${esc(t.n)}</button>`).join("")).join("");
+ const done=ts.filter(t=>D(t.id).s==2).length,passed=ts.filter(t=>D(t.id).exam.passed).length;
+ $("#pct").textContent=done+" de "+ts.length+" tópicos concluídos · "+passed+" simulados validados";
+ $("#list").innerHTML=PH.map((p,i)=>`<h2>${esc(p)}</h2>`+ts.filter(t=>t.p==i).map(t=>`<button class="tp s${D(t.id).s}${t.id==st.sel?" on":""}" data-id="${esc(t.id)}" aria-label="${esc(t.n)}. ${D(t.id).exam.passed?"Simulado validado":""}">${esc(t.n)}</button>`).join("")).join("");
 }
 /* detalhe do tópico */
 function detail(){
  const ts=topics(),t=ts.find(x=>x.id==st.sel)||ts[0];st.sel=t.id;const d=D(t.id);
  $("#det").innerHTML=`<p class="ph">${esc(PH[t.p])}</p><h1>${esc(t.n)}</h1>
  <div class="seg" role="group" aria-label="Status do tópico">${["A estudar","Estudando","Concluído"].map((n,i)=>`<button data-s="${i}" class="${d.s==i?"on":""}" aria-pressed="${d.s==i}">${n}</button>`).join("")}</div>
- <section><h3>Anotações</h3><textarea id="nt" placeholder="O que você aprendeu, trechos de código, resumos...">${esc(d.notes)}</textarea></section>
- <section><h3>Dúvidas</h3><ul id="ql"></ul><div class="row"><input id="qi" placeholder="Escreva uma dúvida" aria-label="Nova dúvida"><button class="b" id="qa">Adicionar dúvida</button></div></section>
- <section><h3>Links</h3><ul id="ll"></ul><div class="row"><input id="lu" placeholder="https://exemplo.com/artigo" aria-label="Endereço do link"><input id="lt" placeholder="Título (opcional)" aria-label="Título do link"><button class="b" id="la">Salvar link</button></div></section>
- <section><h3>Imagens</h3><div id="ig" class="im"></div><label class="file">Adicionar imagem<input id="if" type="file" accept="image/*" multiple hidden></label> <span class="mute">ou cole uma imagem com Ctrl+V</span></section>
- ${t.id[0]=="c"?`<section><button class="g" id="dt">Excluir este tópico</button></section>`:""}`;
+ ${renderWeeklyPlan(t)}
+ <section><h3>Anotações</h3><textarea id="nt" maxlength="200000" placeholder="O que você aprendeu, trechos de código, resumos...">${esc(d.notes)}</textarea></section>
+ <section><h3>Dúvidas</h3><ul id="ql"></ul><div class="row"><input id="qi" maxlength="3000" placeholder="Escreva uma dúvida" aria-label="Nova dúvida"><button class="b" id="qa">Adicionar dúvida</button></div></section>
+ <section><h3>Links</h3><ul id="ll"></ul><div class="row"><input id="lu" placeholder="https://exemplo.com/artigo" aria-label="Endereço do link"><input id="lt" maxlength="300" placeholder="Título (opcional)" aria-label="Título do link"><button class="b" id="la">Salvar link</button></div></section>
+ <section><h3>Imagens</h3><div id="ig" class="im"></div><label class="file">Adicionar imagem<input id="if" type="file" accept="image/*" multiple hidden></label> <span class="mute">Até 8 MB por imagem · ou cole com Ctrl+V</span></section>
+ ${renderResources(t)}
+ ${t.id[0]=="c"?`<section><button class="g" id="dt">Excluir este tópico</button></section>`:""}
+ ${renderExam(t)}`;
  lists(t.id);images(t.id);side();
 }
 function lists(id){
@@ -136,52 +292,90 @@ async function images(id){
  if(!db){box.innerHTML=`<p class="empty">Este navegador não permite salvar imagens.</p>`;return}
  try{const a=await imgs.list(id);if(st.sel!=id)return;
   box.innerHTML=a.map(x=>{const u=URL.createObjectURL(x.b);urls.push(u);return `<div><img src="${u}" alt="Imagem salva" data-big="${u}"><button data-ix="${x.id}" aria-label="Excluir imagem">Excluir</button></div>`}).join("")||`<p class="empty" style="grid-column:1/-1">Nenhuma imagem salva.</p>`;
- }catch(e){box.innerHTML=`<p class="empty">Erro ao ler as imagens.</p>`}
+ }catch(e){box.innerHTML=`<p class="empty">Erro ao ler as imagens. Tente novamente.</p>`}
 }
 async function addFiles(fs){
  if(!db)return toast("Este navegador não permite salvar imagens.");
- let n=0;for(const f of fs){if(!f.type.startsWith("image/"))continue;try{await imgs.add(st.sel,f);n++}catch(e){toast("Não foi possível salvar a imagem.")}}
- if(n){images(st.sel);toast(n+" imagem(ns) salva(s).")}
+ let n=0,invalid=false,failed=false;
+ for(const f of fs){
+  if(!f.type.startsWith("image/")||f.size>MAX_IMAGE_BYTES){invalid=true;continue}
+  try{await imgs.add(st.sel,f);n++}catch(e){failed=true}
+ }
+ if(n)images(st.sel);
+ if(failed)toast("Não foi possível salvar uma ou mais imagens.");
+ else if(invalid)toast("Use uma imagem com até 8 MB.");
+ else if(n)toast(n+" imagem(ns) salva(s).");
 }
 /* eventos */
-$("#list").onclick=e=>{const b=e.target.closest(".tp");if(!b)return;st.sel=b.dataset.id;save();detail();if(innerWidth<760)$("#det").scrollIntoView({behavior:"smooth"})};
+$("#list").onclick=e=>{const b=e.target.closest(".tp");if(!b)return;st.sel=b.dataset.id;activeExam=null;examResult=null;save();detail();if(innerWidth<760)$("#det").scrollIntoView({behavior:"smooth"})};
 $("#det").onclick=async e=>{
  const g=e.target,d=D(st.sel);
- if(g.dataset.s!==undefined){d.s=+g.dataset.s;save();detail()}
+ if(g.id=="examStart"){const t=topics().find(x=>x.id===st.sel);activeExam={topicId:st.sel,questions:quizItems(t)};examResult=null;detail()}
+ else if(g.dataset.s!==undefined){d.s=+g.dataset.s;save();detail()}
  else if(g.id=="qa")addQ();
  else if(g.id=="la")addL();
  else if(g.dataset.qx!==undefined){d.q.splice(+g.dataset.qx,1);save();lists(st.sel)}
  else if(g.dataset.lx!==undefined){d.l.splice(+g.dataset.lx,1);save();lists(st.sel)}
  else if(g.dataset.q!==undefined){d.q[+g.dataset.q].d=g.checked;save();lists(st.sel)}
- else if(g.dataset.ix){try{await imgs.del(+g.dataset.ix)}catch(x){}images(st.sel)}
+ else if(g.dataset.ix){try{await imgs.del(+g.dataset.ix);images(st.sel)}catch(x){toast("Não foi possível excluir a imagem.")}}
  else if(g.dataset.big){$("#lb img").src=g.dataset.big;$("#lb").style.display="flex"}
- else if(g.id=="dt"){const id=st.sel;st.custom=st.custom.filter(t=>t.id!=id);delete st.data[id];if(db){try{(await imgs.list(id)).forEach(x=>imgs.del(x.id))}catch(x){}}st.sel="t0";save();detail()}
+ else if(g.id=="dt"){const id=st.sel;st.custom=st.custom.filter(t=>t.id!=id);delete st.data[id];if(db){try{for(const x of await imgs.list(id))await imgs.del(x.id)}catch(x){toast("O tópico foi removido, mas não foi possível excluir todas as imagens.")}}st.sel="t0";activeExam=null;examResult=null;save();detail()}
+};
+$("#det").onsubmit=e=>{
+ if(e.target.id!=="examForm")return;
+ e.preventDefault();if(!activeExam||activeExam.topicId!==st.sel)return;
+ const values=activeExam.questions.map((q,i)=>new FormData(e.target).get("a"+i));
+ if(values.some(a=>a===null))return toast("Responda às três questões antes de ver o resultado.");
+ const answers=values.map(Number);
+ const score=activeExam.questions.reduce((n,q,i)=>n+(answers[i]===q[2]?1:0),0),d=D(st.sel);
+ d.exam.attempts++;d.exam.best=Math.max(d.exam.best,score);d.exam.passed=d.exam.passed||score>=2;
+ examResult={topicId:st.sel,answers,score};save();detail();
 };
 $("#det").oninput=e=>{if(e.target.id=="nt"){D(st.sel).notes=e.target.value;clearTimeout(window._s);window._s=setTimeout(save,300)}};
 $("#det").onchange=e=>{if(e.target.id=="if"){addFiles([...e.target.files]);e.target.value=""}};
 $("#det").onkeydown=e=>{if(e.key=="Enter"){if(e.target.id=="qi")addQ();if(e.target.id=="lu"||e.target.id=="lt")addL()}};
-function addQ(){const i=$("#qi"),v=i.value.trim();if(!v)return;D(st.sel).q.push({t:v,d:false});i.value="";save();lists(st.sel)}
-function addL(){let u=$("#lu").value.trim();if(!u)return;if(!/^https?:\/\//i.test(u))u="https://"+u;if(!/^https?:\/\/[^\s.]+\.[^\s]+/i.test(u))return toast("Endereço de link inválido.");D(st.sel).l.push({u,t:$("#lt").value.trim()});save();lists(st.sel);$("#lu").value="";$("#lt").value=""}
+function addQ(){const i=$("#qi"),v=i.value.trim();if(!v)return;if(D(st.sel).q.length>=1000)return toast("Limite de 1.000 dúvidas por tópico atingido.");D(st.sel).q.push({t:v,d:false});i.value="";save();lists(st.sel)}
+function addL(){let u=$("#lu").value.trim();if(!u)return;if(u.length>2048)return toast("O endereço do link é muito longo.");if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(u))u="https://"+u;u=safeHttpUrl(u);if(!u)return toast("Use um endereço HTTP ou HTTPS válido, sem credenciais.");if(D(st.sel).l.length>=1000)return toast("Limite de 1.000 links por tópico atingido.");D(st.sel).l.push({u,t:$("#lt").value.trim()});save();lists(st.sel);$("#lu").value="";$("#lt").value=""}
 document.addEventListener("paste",e=>{const f=[...(e.clipboardData?.files||[])].filter(x=>x.type.startsWith("image/"));if(f.length){e.preventDefault();addFiles(f)}});
 $("#lb").onclick=()=>$("#lb").style.display="none";
 document.addEventListener("keydown",e=>{if(e.key=="Escape")$("#lb").style.display="none"});
+function updateThemeButton(){const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);$("#theme").textContent=dark?"Tema claro":"Tema escuro";$("#theme").setAttribute("aria-label",dark?"Alternar para tema claro":"Alternar para tema escuro")}
+$("#theme").onclick=()=>{const current=document.documentElement.dataset.theme|| (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),next=current==="dark"?"light":"dark";document.documentElement.dataset.theme=next;updateThemeButton();try{localStorage.setItem(THEME_KEY,next)}catch(e){toast("Tema alterado, mas não foi possível salvar a preferência.")}};
+updateThemeButton();
 $("#np").innerHTML=PH.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join("");
 $("#nf").onsubmit=e=>{e.preventDefault();const n=$("#nn").value.trim();if(!n)return;const id="c"+Date.now();st.custom.push({id,p:+$("#np").value,n});st.sel=id;$("#nn").value="";save();detail()};
 /* backup */
-const rd=b=>new Promise(a=>{const r=new FileReader();r.onload=()=>a(r.result);r.readAsDataURL(b)});
+const rd=b=>new Promise((a,bad)=>{const r=new FileReader();r.onload=()=>a(r.result);r.onerror=()=>bad(r.error||new Error("Falha ao ler imagem."));r.readAsDataURL(b)});
 $("#ex").onclick=async()=>{
  const out={v:1,st,imgs:[]};
- if(db)try{for(const x of await imgs.all())out.imgs.push({t:x.t,u:await rd(x.b)})}catch(e){}
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:"application/json"}));a.download="trilha-estudos-backup.json";a.click();
+ try{
+  if(db)for(const x of await imgs.all())out.imgs.push({t:x.t,u:await rd(x.b)});
+  const blob=new Blob([JSON.stringify(out)],{type:"application/json"});
+  if(blob.size>MAX_BACKUP_BYTES)return toast("O backup excede 20 MB. Remova algumas imagens e tente novamente.");
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="trilha-estudos-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }catch(e){toast("Não foi possível criar o backup. Verifique o armazenamento e tente novamente.")}
 };
 $("#im").onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
- try{const o=JSON.parse(await f.text());if(!o.st)throw 0;st=Object.assign({custom:[],data:{},sel:"t0"},o.st);
-  if(db){await imgs.clear();for(const x of o.imgs||[])await imgs.add(x.t,await (await fetch(x.u)).blob())}
-  save();detail();toast("Backup importado.")}catch(x){toast("Arquivo de backup inválido.")}
+ try{
+  if(f.size>MAX_BACKUP_BYTES)throw new Error("O backup excede o limite de 20 MB.");
+  const o=JSON.parse(await f.text());if(!o||o.v!==1||!o.st||!Array.isArray(o.imgs))throw new Error("Formato de backup não suportado.");
+  const next=normalizeState(o.st),allowed=new Set([...T0.map((_,i)=>"t"+i),...next.custom.map(t=>t.id)]),prepared=[];
+  if(o.imgs.length>100)throw new Error("O backup contém imagens demais.");
+  let total=0;
+  for(const item of o.imgs){
+   if(!item||!allowed.has(item.t))throw new Error("Uma imagem aponta para um tópico inexistente.");
+   const blob=imageBlobFromDataUrl(item.u);total+=blob.size;if(total>15*1024*1024)throw new Error("As imagens do backup excedem 15 MB.");
+   prepared.push({t:item.t,b:blob});
+  }
+  if(prepared.length&&!db)throw new Error("Este navegador não permite importar imagens.");
+  if(db)await replaceImages(prepared);
+  st=next;if(!save())return;
+  activeExam=null;examResult=null;detail();toast("Backup importado.");
+ }catch(x){toast(x.message||"Arquivo de backup inválido.")}
  e.target.value="";
 };
-openDB().then(d=>{db=d}).catch(()=>{}).finally(detail);
+openDB().then(d=>{db=d}).catch(()=>toast("O armazenamento de imagens não está disponível neste navegador.")).finally(detail);
 </script>
 </body>
 </html>
